@@ -1,0 +1,57 @@
+# Credit Card Fraud Detection
+
+A machine learning project for detecting fraudulent credit card transactions using SMOTE oversampling and XGBoost classification.
+
+## Dataset
+Data was downloaded from a Kaggle [fraud detection dataset](https://www.kaggle.com/datasets/whenamancodes/fraud-detection).
+
+The dataset (referenced as `creditcard.csv`) contains credit card transactions with:
+- **284,807 transactions** with only **0.17% fraud cases** (highly imbalanced)
+- **PCA-transformed features** (V1-V28) for privacy protection
+- Additional features: Time, Amount, and Class (0=legitimate, 1=fraud)
+
+## Methods
+
+### 1. SMOTE (Synthetic Minority Over-sampling Technique)
+To handle the severe class imbalance, I applied SMOTE with a `sampling_strategy=0.3`, creating synthetic fraud samples to achieve approximately 30% fraud cases in the training set. This balanced approach helps the model learn fraud patterns without overfitting to excessive synthetic data.
+
+### 2. XGBoost Classifier
+I trained an XGBoost (eXtreme Gradient Boosting) model with the resampled data:
+- `n_estimators=100`: Number of boosting rounds
+- `max_depth=5`: Maximum tree depth to prevent overfitting
+- `learning_rate=0.1`: Step size for weight updates
+- Stratified train-test split (80/20) to preserve class distribution
+
+### 3. Model Evaluation
+Performance metrics on the test set:
+- **Confusion Matrix**: Visualizes true positives, false positives, true negatives, and false negatives
+- **ROC Curve & AUC**: Area Under Curve of ~0.97-0.98 demonstrates excellent discrimination ability
+- **Precision**: 56% (87 correct fraud predictions out of 154 total fraud predictions)
+- **Recall**: 88.8% (87 fraud cases detected out of 98 actual fraud cases)
+- **False Positives**: 68 legitimate transactions incorrectly flagged as fraud
+- **False Negatives**: 11 fraud cases missed
+
+## Results
+
+The model successfully detects nearly 90% of fraudulent transactions while maintaining reasonable precision. The trade-off between catching fraud (recall) and minimizing false alarms (precision) was optimized by tuning the SMOTE sampling ratio.
+
+## Requirements
+
+```
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+imbalanced-learn
+xgboost
+```
+
+## Usage
+
+Run the Jupyter notebook `fraud_detection.ipynb` to:
+1. Load and explore the credit card transaction data
+2. Apply SMOTE oversampling to balance the training set
+3. Train an XGBoost classifier
+4. Evaluate model performance with confusion matrix and ROC/AUC plots
+5. Analyze detailed metrics including precision, recall, and F1-score
